@@ -1,4 +1,4 @@
-JAVA_SOURCES = $(shell find src -name *.java)
+JAVA_SOURCES = $(shell find src -name '*.java')
 OUT_FOLDER = out
 DATA_FOLDER = data
 EXPERIMENT_FOLDER = $(DATA_FOLDER)/experiment
