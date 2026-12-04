@@ -64,7 +64,7 @@ ax.figure.set_size_inches((12, 12))
 # minor_ticks_y = np.arange(0.5, simdata.sim_size[1] - 0.5, 1)
 # ax.set_xticks(minor_ticks_x, minor=True)
 # ax.set_yticks(minor_ticks_y, minor=True)
-ax.grid(b=True, which='minor', color='gray', linestyle='-', linewidth=0.5)
+ax.grid(True, which='minor', color='gray', linestyle='-', linewidth=0.5)
 
 def progress_callback(cur, tot):
     if cur%10 == 0:
@@ -73,9 +73,6 @@ if(not os.path.isdir(ANIMATION_PATH)):
     os.makedirs(ANIMATION_PATH)
 ani.save(os.path.join(ANIMATION_PATH,ANIMATION_FILENAME), progress_callback=progress_callback)
 
-for tic in ax.xaxis.get_major_ticks():
-    tic.tick1On = tic.tick2On = False
-for tic in ax.yaxis.get_major_ticks():
-    tic.tick1On = tic.tick2On = False
+ax.tick_params(which='major', length=0)
 
 plt.show()
