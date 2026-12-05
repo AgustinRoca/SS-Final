@@ -1,6 +1,7 @@
 import matplotlib.pyplot as plt
 
 FILE_PATH = '../../data/experiment/alphaEllipse.txt'
+MEASURE_TIME_MINS = 500  # TIME_TO_MEASURE in EllipseSizeAfterTime.java
 
 f = open(FILE_PATH, 'r')
 line = f.readline().strip()
@@ -32,7 +33,7 @@ plt.rcParams.update({'font.size': 20})
 
 # lengths
 plt.figure()
-plt.title("Largo de la elipse luego de {:.0f} mins".format(dt_sys[0]))
+plt.title("Largo de la elipse luego de {:.0f} mins".format(MEASURE_TIME_MINS))
 plt.ylabel("Longitud (m)")
 labels = []
 for i in range(0, len(ellipse_lengths)):
@@ -41,7 +42,7 @@ plt.bar(labels, ellipse_lengths,yerr=length_errors,ecolor='red',capsize=12)
 
 # widths
 plt.figure()
-plt.title("Ancho de la elipse luego de {:.0f} mins".format(dt_sys[0]))
+plt.title("Ancho de la elipse luego de {:.0f} mins".format(MEASURE_TIME_MINS))
 plt.ylabel("Ancho (m)")
 labels = []
 for i in range(0, len(ellipse_widths)):

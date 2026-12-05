@@ -30,7 +30,7 @@ public class BurntTreesByTime {
             BufferedWriter writer = new BufferedWriter(new FileWriter(Paths.get(OUTPUT_PATH).toAbsolutePath().toString(), false));
 
             for (double treeRatio = TREE_RATIO_MIN; Double.compare(treeRatio, TREE_RATIO_MAX) <= 0; treeRatio += (TREE_RATIO_MAX - TREE_RATIO_MIN) / (STEPS - 1)) {
-                writer.write("" + DT + " - " + treeRatio + "\n");
+                writer.write("" + DT + " ; " + treeRatio + "\n");
                 Map<Double, List<Double>> timeToBurnTreesMap = new HashMap<>();
                 double minTime = -1;
                 for(int iteration = 0; iteration < MAX_ITERATIONS; iteration++) {
@@ -63,7 +63,7 @@ public class BurntTreesByTime {
                 }
                 for (Double time : timeToBurnTreesMap.keySet().stream().sorted().collect(Collectors.toList())){
                     if(time < minTime) { // El ultimo no cuenta
-                        writer.write("" + time + ":" + calculateMean(timeToBurnTreesMap.get(time)) + "-" + calculateSD(timeToBurnTreesMap.get(time)) + "\n");
+                        writer.write("" + time + ":" + calculateMean(timeToBurnTreesMap.get(time)) + ";" + calculateSD(timeToBurnTreesMap.get(time)) + "\n");
                     }
                 }
                 writer.write('\n');

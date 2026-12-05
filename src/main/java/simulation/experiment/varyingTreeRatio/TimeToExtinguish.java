@@ -26,7 +26,7 @@ public class TimeToExtinguish {
             BufferedWriter writer = new BufferedWriter(new FileWriter(Paths.get(OUTPUT_PATH).toAbsolutePath().toString(), false));
 
             for (double treeRatio = TREE_RATIO_MIN; Double.compare(treeRatio, TREE_RATIO_MAX) <= 0; treeRatio += (TREE_RATIO_MAX - TREE_RATIO_MIN) / (STEPS - 1)) {
-                writer.write("" + DT + " - " + treeRatio + "\n");
+                writer.write("" + DT + " ; " + treeRatio + "\n");
                 List<Double> times = new ArrayList<>();
                 for(int iteration = 0; iteration < MAX_ITERATIONS; iteration++) {
                     System.out.println("Iteration: " + iteration);
@@ -39,7 +39,7 @@ public class TimeToExtinguish {
                     }
                     times.add(round * DT / 60);
                 }
-                writer.write("" + calculateMean(times) + "-" + calculateSD(times) + "\n\n");
+                writer.write("" + calculateMean(times) + ";" + calculateSD(times) + "\n\n");
             }
 
             System.out.println("Termine");

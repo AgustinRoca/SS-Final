@@ -28,7 +28,7 @@ public class EllipseSizeAfterTime {
             BufferedWriter writer = new BufferedWriter(new FileWriter(Paths.get(OUTPUT_PATH).toAbsolutePath().toString(), false));
 
             for (double treeRatio = TREE_RATIO_MIN; Double.compare(treeRatio, TREE_RATIO_MAX) <= 0; treeRatio += (TREE_RATIO_MAX - TREE_RATIO_MIN) / (STEPS - 1)) {
-                writer.write("" + DT + " - " + treeRatio + "\n");
+                writer.write("" + DT + " ; " + treeRatio + "\n");
                 List<Double> lengthList = new ArrayList<>();
                 List<Double> widthList = new ArrayList<>();
                 for(int iteration = 0; iteration < MAX_ITERATIONS; iteration++) {
@@ -63,7 +63,7 @@ public class EllipseSizeAfterTime {
                         }
                     }
                     int maxCol = centerColumn;
-                    for (int col = centerColumn + 1; col < WildfireSimulation.getCellSize(); col++) {
+                    for (int col = centerColumn + 1; col < WildfireSimulation.getMatrixSideLength(); col++) {
                         if (lastMatrix.get(centerRow).get(col).getTree() != null &&
                                 lastMatrix.get(centerRow).get(col).getTree().getState() != TreeState.HEALTHY) {
                             maxCol = col;
@@ -74,8 +74,8 @@ public class EllipseSizeAfterTime {
                     lengthList.add(length);
                     widthList.add(width);
                 }
-                writer.write("" + calculateMean(lengthList) + "-" + calculateSD(lengthList) +
-                        "-" + calculateMean(widthList) + "-" + calculateSD(widthList) + "\n\n");
+                writer.write("" + calculateMean(lengthList) + ";" + calculateSD(lengthList) +
+                        ";" + calculateMean(widthList) + ";" + calculateSD(widthList) + "\n\n");
             }
 
             System.out.println("Termine");

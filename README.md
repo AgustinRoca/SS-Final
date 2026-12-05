@@ -12,7 +12,10 @@ temperatura promedio, árboles quemados y vivos, tamaño de la elipse y tiempo h
 Autores (según el historial de git): Agustín Roca ([@AgustinRoca](https://github.com/AgustinRoca)) y
 [@gbarbieripederiva](https://github.com/gbarbieripederiva).
 
-**Estado:** trabajo práctico terminado, no se mantiene.
+**Estado:** trabajo práctico terminado, no se mantiene. En 2026 se corrigieron el formato de los experimentos con
+distintas proporciones de árboles (usaban `-` y los gráficos esperan `;`, así que `make graph_all_ratio` fallaba), el
+largo de la elipse (solo se medía la mitad oeste) y los títulos de los gráficos de la elipse (se mide a los 500
+minutos), así que los resultados no coinciden exactamente con los entregados en 2021.
 
 ## Requisitos
 

@@ -64,7 +64,7 @@ public class EllipseSizeAfterTime {
                         }
                     }
                     int maxCol = centerColumn;
-                    for (int col = centerColumn + 1; col < WildfireSimulation.getCellSize(); col++) {
+                    for (int col = centerColumn + 1; col < WildfireSimulation.getMatrixSideLength(); col++) {
                         if (lastMatrix.get(centerRow).get(col).getTree() != null &&
                                 lastMatrix.get(centerRow).get(col).getTree().getState() != TreeState.HEALTHY) {
                             maxCol = col;
